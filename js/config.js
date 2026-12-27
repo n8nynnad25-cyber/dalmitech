@@ -2,7 +2,7 @@
    Um campo vazio ('') faz desaparecer esse elemento da página. */
 window.DALMITECH = {
   nome: 'Dalmitech & Consultoria, EI',
-  whatsapp: '+258 84 196 2342',   // recebe todas as mensagens do site
+  whatsapp: '+258 84 196 2343',   // recebe todas as mensagens do site
   telefone2: '+258 87 296 2343',
   email: 'dalmitech.consultoria@gmail.com',
   morada: 'Maputo, Moçambique',   // substituir pela morada completa, se quiser
