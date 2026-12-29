@@ -6,7 +6,7 @@ window.DALMITECH = {
   telefone2: '+258 87 296 2343',
   email: 'dalmitech.consultoria@gmail.com',
   morada: 'Maputo, Moçambique',   // substituir pela morada completa, se quiser
-  horario: 'Segunda a domingo, 8h00 às 17h00',
+  horario: 'Segunda a domingo, das 8h00 às 17h00',
   facebook: '',
   instagram: '',
   linkedin: '',

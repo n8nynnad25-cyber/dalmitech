@@ -30,7 +30,7 @@
     }
   });
   const contacto = {
-    chave: 'contacto', rotulo: 'Contacto', pergunta: 'Para que número ou email podemos confirmar? Nesta demonstração, use um contacto de exemplo.',
+    chave: 'contacto', rotulo: 'Contacto', pergunta: 'Para que número ou e-mail podemos confirmar? Nesta demonstração, use um contacto de exemplo.',
     opcoes: ['84 000 0000 (exemplo)'],
     extrair: (t, atual, cru) => atual && (/(\d[\s-]?){8,}/.test(t) || /\S+@\S+\.\S+/.test(t)) ? cru.trim() : null
   };
@@ -48,7 +48,7 @@
           [/horario|abert|abrem|fecham/, 'Estamos abertos todos os dias, das 11h00 às 23h00.'],
           [/onde|morada|localiza|fica/, 'Ficamos na zona da Costa do Sol, em Maputo.'],
           [/mpesa|m-pesa|e-?mola|pagar|pagamento|cartao/, 'Aceitamos M-Pesa, e-Mola, cartão e numerário.'],
-          [/preco|quanto|custa/, 'Os pratos principais ficam entre 550 e 1.400 MZN.']
+          [/preco|quanto|custa/, 'Os pratos principais custam entre 550 e 1.400 MZN.']
         ],
         passos: [
           { chave: 'pessoas', rotulo: 'Pessoas', pergunta: 'Para quantas pessoas é a mesa?', opcoes: ['2 pessoas', '4 pessoas', '6 pessoas'],
@@ -63,13 +63,13 @@
             extrair: escolher([[/interior|dentro/, 'Interior'], [/esplanada|fora|ar livre/, 'Esplanada']]) },
           nome('Em que nome fica a reserva?')
         ],
-        titulo: 'Pedido de reserva', fim: d => `Obrigada, ${d.nome}. O seu pedido ficou registado e a equipa vai confirmar a mesa.`
+        titulo: 'Pedido de reserva', fim: d => `Obrigada, ${d.nome}. O seu pedido ficou registado e a equipa irá confirmar a mesa.`
       },
       {
         id: 'escola', nome: 'Escola', empresa: 'Colégio Novo Horizonte', de: 'do Colégio Novo Horizonte',
         ajuda: 'Posso ajudar com matrículas e marcar uma visita à escola.',
-        inicio: /matricul|inscri|inscrev|visita|vaga/, comecar: 'Claro, eu ajudo.',
-        opcoes: ['Fazer matrícula', 'Que documentos preciso?', 'Quanto custa?', 'Falar com uma pessoa'],
+        inicio: /matricul|inscri|inscrev|visita|vaga/, comecar: 'Com certeza, terei todo o gosto em ajudar.',
+        opcoes: ['Fazer matrícula', 'De que documentos preciso?', 'Quanto custa?', 'Falar com uma pessoa'],
         infos: [
           [/document|papeis/, 'Normalmente pedimos cópia da cédula ou do BI do aluno, certificado da classe anterior, duas fotografias e BI do encarregado de educação.'],
           [/preco|quanto|custa|propina|mensalidade/, 'As mensalidades variam com a classe. A secretaria entrega a tabela completa na visita.'],
@@ -84,13 +84,13 @@
               const m = t.match(/\b(1[0-2]|[1-9])\s*[.ªa]*\s*classe/) || (atual && t.match(/^(1[0-2]|[1-9])[.ªa]*$/));
               return m ? `${m[1]}.ª classe` : null;
             } },
-          dia('Vai precisar da cédula ou BI do aluno, do certificado da classe anterior e de duas fotografias. Que dia lhe convém para visitar a escola?', ['Segunda-feira', 'Quarta-feira', 'Sexta-feira']),
+          dia('Serão necessários a cédula ou o BI do aluno, o certificado da classe anterior e duas fotografias. Que dia lhe convém para visitar a escola?', ['Segunda-feira', 'Quarta-feira', 'Sexta-feira']),
           { chave: 'periodo', rotulo: 'Período', pergunta: 'De manhã ou à tarde?', opcoes: ['Manhã', 'Tarde'],
             extrair: escolher([[/\bmanha\b/, 'Manhã'], [/\btarde\b(?<!boa tarde)/, 'Tarde']]) },
           nome('Qual é o nome do encarregado de educação?')
         ],
         fechado: ['Sábado', 'Domingo'], avisoFechado: 'As visitas são de segunda a sexta. Que outro dia lhe convém?',
-        titulo: 'Visita à escola', fim: d => `Obrigada, ${d.nome}. O pedido de visita ficou registado e a secretaria vai confirmar.`
+        titulo: 'Visita à escola', fim: d => `Obrigada, ${d.nome}. O pedido de visita ficou registado e a secretaria irá confirmar.`
       },
       {
         id: 'clinica', nome: 'Clínica', empresa: 'Clínica Bem Cuidar', de: 'da Clínica Bem Cuidar',
@@ -98,13 +98,13 @@
         inicio: /marcar|marcacao|consulta|medico/, comecar: 'Vamos tratar da sua marcação.',
         opcoes: ['Marcar consulta', 'Que especialidades têm?', 'Aceitam seguros?', 'Falar com uma pessoa'],
         limites: [
-          [/urgen|emergen|falta de ar|respirar|dor(es)? no peito|sangr|desmai|inconsciente|convuls/, 'Se é uma urgência, não espere por uma marcação: dirija-se já ao serviço de urgência mais próximo ou peça ajuda a quem estiver consigo.', ['Quero marcar uma consulta', 'Falar com uma pessoa']],
-          [/\bdor|doi|febre|tosse|sintoma|remedio|medicament|comprimido|tomar|diagnost/, 'Lamento que não esteja bem. Não posso fazer diagnósticos nem aconselhar medicação, mas posso marcar uma consulta com um médico.']
+          [/urgen|emergen|falta de ar|respirar|dor(es)? no peito|sangr|desmai|inconsciente|convuls/, 'Se é uma urgência, não espere por uma marcação: dirija-se de imediato ao serviço de urgência mais próximo ou peça ajuda a quem estiver consigo.', ['Quero marcar uma consulta', 'Falar com uma pessoa']],
+          [/\bdor|doi|febre|tosse|sintoma|remedio|medicament|comprimido|tomar|diagnost/, 'Lamento que não se sinta bem. Não posso fazer diagnósticos nem aconselhar medicação, mas posso marcar uma consulta com um médico.']
         ],
         infos: [
           [/especialidade/, 'Temos clínica geral, pediatria, ginecologia e medicina dentária.'],
-          [/seguro/, 'Trabalhamos com várias seguradoras. A receção confirma a sua antes da consulta.'],
-          [/preco|quanto|custa/, 'O valor depende da especialidade. A receção informa-o antes de confirmar.'],
+          [/seguro/, 'Trabalhamos com várias seguradoras. A recepção confirma a sua antes da consulta.'],
+          [/preco|quanto|custa/, 'O valor depende da especialidade. A recepção presta-lhe essa informação antes de confirmar.'],
           [/horario|abert|abrem|fecham/, 'Atendemos de segunda a sábado, das 7h30 às 18h00.'],
           [/onde|morada|localiza|fica/, 'Ficamos no bairro da Sommerschield, em Maputo.']
         ],
@@ -118,14 +118,14 @@
           nome('Em que nome fica a consulta?')
         ],
         fechado: ['Domingo'], avisoFechado: 'Ao domingo não temos consultas. Que outro dia prefere?',
-        titulo: 'Pedido de consulta', fim: d => `Obrigada, ${d.nome}. O pedido ficou registado e a receção vai confirmar a consulta.`
+        titulo: 'Pedido de consulta', fim: d => `Obrigada, ${d.nome}. O pedido ficou registado e a recepção irá confirmar a consulta.`
       },
       {
         id: 'advogados', nome: 'Advogados', empresa: 'Mabunda & Associados', de: 'do escritório Mabunda & Associados',
         ajuda: 'Posso marcar uma reunião com um advogado do escritório.',
         inicio: /advogad|reuniao|marcar|caso|processo|contrato/, comecar: 'Vou encaminhar o seu pedido.',
-        opcoes: ['Falar com um advogado', 'Que áreas tratam?', 'Quanto custa?', 'Falar com a receção'],
-        limites: [[/posso processar|tenho direito|e legal|e ilegal|o que diz a lei|devo assinar|vou ganhar/, 'Não posso dar pareceres jurídicos. Essa questão deve ser vista por um advogado, e posso marcar a reunião.']],
+        opcoes: ['Falar com um advogado', 'Que áreas tratam?', 'Quanto custa?', 'Falar com a recepção'],
+        limites: [[/posso processar|tenho direito|e legal|e ilegal|o que diz a lei|devo assinar|vou ganhar/, 'Não posso emitir pareceres jurídicos. Essa questão deve ser analisada por um advogado; posso marcar-lhe uma reunião.']],
         infos: [
           [/que areas|quais areas|areas tratam/, 'O escritório trata de direito do trabalho, família, comercial e terras e imobiliário.'],
           [/preco|quanto|custa|honorario/, 'Os honorários dependem do caso e são explicados na primeira reunião.'],
@@ -140,13 +140,13 @@
           nome('Qual é o seu nome?'), contacto
         ],
         fechado: ['Sábado', 'Domingo'], avisoFechado: 'O escritório atende de segunda a sexta. Que outro dia lhe convém?',
-        titulo: 'Pedido de reunião', fim: d => `Obrigada, ${d.nome}. O pedido ficou registado e o escritório vai confirmar a reunião.`
+        titulo: 'Pedido de reunião', fim: d => `Obrigada, ${d.nome}. O pedido ficou registado e o escritório irá confirmar a reunião.`
       },
       {
         id: 'imobiliaria', nome: 'Imobiliária', empresa: 'Imobiliária Acácia', de: 'da Imobiliária Acácia',
         ajuda: 'Posso procurar uma casa para si e marcar a visita.',
         inicio: /arrend|alug|casa|apartamento|flat|imovel|procur|\bt[1-4]\b/, comecar: 'Vamos encontrar uma casa para si.',
-        opcoes: ['Arrendar um T2', 'Que documentos preciso?', 'Em que bairros têm casas?', 'Falar com uma pessoa'],
+        opcoes: ['Arrendar um T2', 'De que documentos preciso?', 'Em que bairros têm casas?', 'Falar com uma pessoa'],
         infos: [
           [/document|papeis/, 'Normalmente pedimos BI, NUIT e comprovativo de rendimentos.'],
           [/que bairros|quais bairros|bairros/, 'Temos casas na Polana, Sommerschield, Malhangalene e Triunfo.'],
@@ -159,7 +159,7 @@
             extrair: t => { const m = t.match(/\bt ?([1-4])\b/); return m ? 'T' + m[1] : null; } },
           { chave: 'bairro', rotulo: 'Bairro', pergunta: 'Em que bairro?', opcoes: ['Polana', 'Sommerschield', 'Malhangalene', 'Triunfo'],
             extrair: escolher([[/polana/, 'Polana'], [/sommers/, 'Sommerschield'], [/malhang/, 'Malhangalene'], [/triunfo/, 'Triunfo']]) },
-          { chave: 'orcamento', rotulo: 'Orçamento', pergunta: 'Até quanto quer pagar por mês, em meticais?', opcoes: ['Até 30.000 MZN', 'Até 45.000 MZN', 'Até 70.000 MZN'],
+          { chave: 'orcamento', rotulo: 'Orçamento', pergunta: 'Quanto pretende pagar, no máximo, por mês, em meticais?', opcoes: ['Até 30.000 MZN', 'Até 45.000 MZN', 'Até 70.000 MZN'],
             extrair: (t, atual) => {
               const m = t.match(/(\d[\d. ]*) ?(mil\b)?/); if (!m || !(atual || /mzn|metica|\bmil\b|\bmt\b/.test(t))) return null;
               const todos = [...t.matchAll(/(\d[\d. ]*) ?(mil\b)?/g)].map(x => +x[1].replace(/\D/g, '') * (x[2] ? 1000 : 1));
@@ -177,16 +177,16 @@
           nome('Em que nome marco a visita?')
         ],
         fechado: ['Domingo'], avisoFechado: 'Ao domingo não fazemos visitas. Que outro dia lhe convém?',
-        titulo: 'Pedido de visita', fim: d => `Obrigada, ${d.nome}. O pedido ficou registado e um agente vai confirmar a visita.`
+        titulo: 'Pedido de visita', fim: d => `Obrigada, ${d.nome}. O pedido ficou registado e um agente irá confirmar a visita.`
       },
       {
         id: 'outro', nome: 'Outro negócio', empresa: 'Dalmitech & Consultoria', de: 'da Dalmitech',
-        ajuda: 'Conte-me o que a sua empresa faz e mostro como eu poderia ajudar.',
+        ajuda: 'Indique-me o que faz a sua empresa e mostro-lhe como poderia ajudar.',
         inicio: /serve|ajud|negocio|comecar|exemplo/, comecar: 'Vamos ver um exemplo para si.',
         opcoes: ['Ver um exemplo para mim', 'Quanto custa?', 'E se não souber responder?', 'Falar com uma pessoa'],
         infos: [
-          [/preco|quanto|custa/, 'Os planos de atendimento começam em 2.900 MT por mês, mais 7.500 MT de implementação. Na página Planos pode comparar os três.'],
-          [/nao souber|nao sabe/, 'Digo que não sei e passo a conversa a alguém da sua equipa.']
+          [/preco|quanto|custa/, 'Os planos de atendimento começam em 2.900 MT por mês, mais 7.500 MT de implementação. Na página Planos, pode comparar as três opções.'],
+          [/nao souber|nao sabe/, 'Informo o cliente de que não disponho da resposta e encaminho a conversa para a sua equipa.']
         ],
         passos: [
           { chave: 'negocio', rotulo: 'Negócio', pergunta: 'O que faz a sua empresa?', opcoes: ['Salão de beleza', 'Oficina', 'Loja', 'Hotel'],
@@ -198,11 +198,11 @@
         fim: d => {
           const n = limpo(d.negocio);
           const frase = escolher([
-            [/salao|cabelei|barbear|estetic/, 'Um cliente escreve às 21h: "Têm vaga no sábado para tranças?" Eu mostro as horas livres e registo a marcação.'],
-            [/oficina|mecanic|carro/, 'Um cliente pergunta: "O meu carro já está pronto?" Eu respondo com o estado da reparação ou aviso o mecânico.'],
-            [/loja|boutique|venda|roupa|ferragem/, 'Um cliente pergunta: "Têm o tamanho 42 e fazem entregas?" Eu respondo, registo o pedido e aviso a equipa.'],
-            [/hotel|pousada|lodge|hosped/, 'Um hóspede pergunta: "Têm quarto para duas noites?" Eu recolho as datas, explico o que está incluído e registo o pedido.']
-          ])(n) || 'Um cliente escreve fora de horas com uma pergunta ou um pedido. Eu respondo com a informação da sua empresa, tomo nota e aviso a equipa.';
+            [/salao|cabelei|barbear|estetic/, 'Um cliente escreve às 21h: "Têm vaga no sábado para tranças?" Mostro as horas disponíveis e registo a marcação.'],
+            [/oficina|mecanic|carro/, 'Um cliente pergunta: "O meu carro já está pronto?" Respondo com o estado da reparação ou aviso o mecânico.'],
+            [/loja|boutique|venda|roupa|ferragem/, 'Um cliente pergunta: "Têm o tamanho 42 e fazem entregas?" Respondo, registo o pedido e aviso a equipa.'],
+            [/hotel|pousada|lodge|hosped/, 'Um hóspede pergunta: "Têm quarto para duas noites?" Recolho as datas, explico o que está incluído e registo o pedido.']
+          ])(n) || 'Um cliente escreve fora do horário de expediente com uma pergunta ou um pedido. Respondo com a informação da sua empresa, tomo nota e aviso a equipa.';
           return `Sim, posso ajudar. Por exemplo:\n${frase}`;
         }
       }

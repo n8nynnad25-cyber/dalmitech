@@ -27,15 +27,15 @@
     const t = limpo(cru), s = c.setor, atual = c.comecou ? passoAtual(c) : null;
     const achar = regras => (regras || []).find(([re]) => re.test(t));
 
-    if (c.terminou) return { textos: ['Este pedido já está registado. Para experimentar outra conversa, toque em "Recomeçar" ou escolha outro tipo de negócio.'], opcoes: [] };
+    if (c.terminou) return { textos: ['Este pedido já está registado. Para experimentar outra conversa, seleccione "Recomeçar" ou escolha outro tipo de negócio.'], opcoes: [] };
 
     const limite = achar(s.limites);
     // Uma urgência interrompe a marcação: só continua se o cliente pedir
     if (limite && limite[2]) return { textos: [limite[1]], opcoes: limite[2] };
     if (limite) return continuar(c, [limite[1]]);
 
-    if (/(falar|passar|ligar).*(pessoa|alguem|humano|rececao|funcionario)|\b(atendente|humano)\b/.test(t))
-      return continuar(c, ['Com certeza. Num serviço real, eu passava agora a conversa a uma pessoa da equipa, com tudo o que já me disse. Nesta demonstração, podemos continuar.']);
+    if (/(falar|passar|ligar).*(pessoa|alguem|humano|recep?cao|funcionario)|\b(atendente|humano)\b/.test(t))
+      return continuar(c, ['Com certeza. Num serviço real, a conversa seria agora encaminhada para uma pessoa da equipa, com toda a informação já recolhida. Nesta demonstração, podemos continuar.']);
 
     const info = achar(s.infos), querComecar = s.inicio.test(t);
     if (info && (cru.includes('?') || (!c.comecou && !querComecar))) { c.falhas = 0; return continuar(c, [info[1]]); }
@@ -57,15 +57,15 @@
         const p = passoAtual(c);
         return p.chave === 'dia' ? { textos: [aviso], opcoes: valor(p.opcoes, c.dados) } : continuar(c, [aviso]);
       }
-      return continuar(c, primeira ? [s.comecar] : corrige ? ['Certo, já alterei.'] : []);
+      return continuar(c, primeira ? [s.comecar] : corrige ? ['Com certeza, já alterei.'] : []);
     }
 
     if (info) return continuar(c, [info[1]]);
     if (/^(ola|oi|bom dia|boa tarde|boa noite)\b/.test(t)) return continuar(c, [c.comecou ? 'Olá!' : `${cumprimento()}! Em que posso ajudar?`]);
-    if (/obrigad/.test(t)) return continuar(c, ['De nada!']);
+    if (/obrigad/.test(t)) return continuar(c, ['Não tem de quê!']);
 
     c.falhas++;
-    const r = continuar(c, [c.falhas > 1 ? 'Continuo sem perceber, peço desculpa. Posso passar a conversa a uma pessoa da equipa.' : 'Desculpe, não percebi. Pode dizer de outra forma ou escolher uma das opções?']);
+    const r = continuar(c, [c.falhas > 1 ? 'Peço desculpa, mas continuo sem compreender. Posso encaminhar a conversa para uma pessoa da equipa.' : 'Peço desculpa, não compreendi. Pode reformular ou escolher uma das opções?']);
     if (!r.opcoes.some(o => /^Falar com/.test(o))) r.opcoes = [...r.opcoes, 'Falar com uma pessoa'];
     return r;
   }
@@ -85,7 +85,7 @@
     const caixa = el('div', 'resumo');
     const dl = el('dl');
     linhas.forEach(([r, v]) => { const d = el('div'); d.append(el('dt', '', r), el('dd', '', v)); dl.append(d); });
-    const a = el('a', 'botao', 'Quero isto no meu negócio');
+    const a = el('a', 'botao', 'Pretendo esta solução no meu negócio');
     a.href = window.linkWhatsApp(`Olá, Dalmitech! Experimentei a Damilys (${conversa.setor.nome}) e gostava de a ter no meu negócio.`);
     a.target = '_blank'; a.rel = 'noopener';
     caixa.append(el('h3', '', conversa.setor.titulo), dl, a);
