@@ -39,7 +39,7 @@
   if (flutuante) {
     const visiveis = new Set();
     const obs = new IntersectionObserver(es => { es.forEach(e => visiveis[e.isIntersecting ? 'add' : 'delete'](e.target)); flutuante.classList.toggle('fora', visiveis.size > 0); });
-    $$('.topo-texto, .demo, .planos, .contacto, .pedido, .fecho-texto, .rodape').forEach(s => obs.observe(s));
+    $$('.topo-texto, .demo, .planos, .contacto, .fecho-texto, .rodape').forEach(s => obs.observe(s));
   }
   const linha = document.querySelector('.linha');
   if (linha) new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { linha.classList.add('visivel'); o.disconnect(); } }), { threshold: .4 }).observe(linha);
